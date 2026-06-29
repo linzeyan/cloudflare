@@ -69,7 +69,7 @@ private struct SidebarShell: View {
             List(AppSection.allCases, selection: $selection) { section in
                 Label(section.title, systemImage: section.symbol).tag(section)
             }
-            .navigationTitle("Cloudflare")
+            .navigationTitle("Simple CF")
         } detail: {
             if let selection {
                 selection.destination
