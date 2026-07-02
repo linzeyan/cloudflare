@@ -265,7 +265,7 @@ struct AnalyticsView: View {
         let cachedPercent = totalRequests > 0 ? Int(Double(cached) / Double(totalRequests) * 100) : 0
 
         return metricGrid {
-            MetricCard(title: "Requests", value: totalRequests.formatted(.number.notation(.compactName)), symbol: "arrow.left.arrow.right", tint: .orange)
+            MetricCard(title: "Requests", value: totalRequests.formatted(.number.notation(.compactName)), symbol: "arrow.left.arrow.right", tint: Color.accentColor)
             MetricCard(title: "Data served", value: ByteCountFormatter.string(fromByteCount: Int64(totalBytes), countStyle: .binary), symbol: "internaldrive", tint: .blue)
             MetricCard(title: "Cached", value: "\(cachedPercent)%", symbol: "bolt.horizontal", tint: .green)
             MetricCard(title: "Threats", value: totalThreats.formatted(.number.notation(.compactName)), symbol: "shield", tint: .red)
@@ -316,7 +316,7 @@ struct AnalyticsView: View {
         let totalViews = series.reduce(0) { $0 + $1.pageViews }
         let totalVisits = series.reduce(0) { $0 + $1.visits }
         return metricGrid {
-            MetricCard(title: "Page views", value: totalViews.formatted(.number.notation(.compactName)), symbol: "doc.text.magnifyingglass", tint: .orange)
+            MetricCard(title: "Page views", value: totalViews.formatted(.number.notation(.compactName)), symbol: "doc.text.magnifyingglass", tint: Color.accentColor)
             MetricCard(title: "Visits", value: totalVisits.formatted(.number.notation(.compactName)), symbol: "person.2", tint: .blue)
         }
     }
@@ -346,7 +346,7 @@ struct AnalyticsView: View {
                     x: .value("Date", parseDate(point.0) ?? Date(), unit: .day),
                     y: .value(valueLabel, point.1)
                 )
-                .foregroundStyle(.orange.gradient)
+                .foregroundStyle(Color.accentColor.gradient)
             }
             .frame(height: 220)
         }

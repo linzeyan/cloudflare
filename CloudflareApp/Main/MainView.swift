@@ -57,7 +57,7 @@ private struct TabbedShell: View {
                     .tabItem { Label(section.title, systemImage: section.symbol) }
             }
         }
-        .tint(.orange)
+        .tint(Color.accentColor)
     }
 }
 
@@ -77,6 +77,6 @@ private struct SidebarShell: View {
                 ContentUnavailableView("Select a section", systemImage: "sidebar.left")
             }
         }
-        .tint(.orange)
+        .tint(Color.accentColor)
     }
 }

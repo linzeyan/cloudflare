@@ -9,7 +9,7 @@ struct LockView: View {
         VStack(spacing: 20) {
             Image(systemName: "lock.fill")
                 .font(.system(size: 50))
-                .foregroundStyle(.orange)
+                .foregroundStyle(Color.accentColor)
             Text("Locked")
                 .font(.title2.bold())
             Text("Authenticate to access your Cloudflare account.")
@@ -23,7 +23,7 @@ struct LockView: View {
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
-            .tint(.orange)
+            .tint(Color.accentColor)
         }
         .padding()
         .frame(maxWidth: .infinity, maxHeight: .infinity)

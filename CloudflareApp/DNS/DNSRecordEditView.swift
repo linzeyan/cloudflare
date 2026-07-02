@@ -86,9 +86,9 @@ struct DNSRecordEditView: View {
             if type.isProxyable {
                 Section {
                     Toggle(isOn: $proxied) {
-                        Label("Proxied", systemImage: "cloud.fill")
+                        Label("Proxied", systemImage: "shield.fill")
                     }
-                    .tint(.orange)
+                    .tint(Color.accentColor)
                 } footer: {
                     Text("Proxied traffic routes through Cloudflare. TTL is automatic while proxied.")
                 }

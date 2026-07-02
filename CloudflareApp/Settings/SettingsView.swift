@@ -40,7 +40,7 @@ struct SettingsView: View {
                     Toggle(isOn: $appLockEnabled) {
                         Label("Require Face ID / passcode", systemImage: "faceid")
                     }
-                    .tint(.orange)
+                    .tint(Color.accentColor)
                 } footer: {
                     Text("Lock the app when it goes to the background.")
                 }

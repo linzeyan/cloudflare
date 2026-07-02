@@ -96,7 +96,7 @@ struct ComputeView: View {
                                 }
                             }
                         } icon: {
-                            Image(systemName: "bolt.fill").foregroundStyle(.orange)
+                            Image(systemName: "bolt.fill").foregroundStyle(Color.accentColor)
                         }
                     }
                 }
@@ -153,7 +153,7 @@ struct ComputeView: View {
                 }
             }
         } icon: {
-            Image(systemName: "doc.richtext").foregroundStyle(.orange)
+            Image(systemName: "doc.richtext").foregroundStyle(Color.accentColor)
         }
 
         if project.subdomain != nil {

@@ -40,9 +40,9 @@ struct OnboardingView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Image(systemName: "cloud.fill")
+            Image(systemName: "globe")
                 .font(.system(size: 44))
-                .foregroundStyle(.orange)
+                .foregroundStyle(Color.accentColor)
             Text("Manage Cloudflare on the go")
                 .font(.title2.bold())
             Text("Connect with a scoped API token. Your token is stored only on this device and is sent directly to Cloudflare.")
@@ -62,7 +62,7 @@ struct OnboardingView: View {
                         Text(scope.detail).font(.caption).foregroundStyle(.secondary)
                     }
                 } icon: {
-                    Image(systemName: scope.symbol).foregroundStyle(.orange)
+                    Image(systemName: scope.symbol).foregroundStyle(Color.accentColor)
                 }
             }
             Link(destination: tokenPageURL) {
@@ -127,7 +127,7 @@ struct OnboardingView: View {
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
-            .tint(.orange)
+            .tint(Color.accentColor)
             .disabled(token.isEmpty || isConnecting)
         }
     }

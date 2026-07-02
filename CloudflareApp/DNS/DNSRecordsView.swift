@@ -168,8 +168,8 @@ private struct DNSRecordRow: View {
             }
             Spacer()
             if record.proxied == true {
-                Image(systemName: "cloud.fill")
-                    .foregroundStyle(.orange)
+                Image(systemName: "shield.fill")
+                    .foregroundStyle(Color.accentColor)
                     .accessibilityLabel("Proxied")
             }
         }

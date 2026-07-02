@@ -13,6 +13,8 @@ EXPORT    := $(DERIVED)/export
 
 # Override the target simulator with e.g. `make run SIMULATOR="iPhone 17 Pro"`.
 SIMULATOR ?= iPhone 17
+# iPad used by `make run-ipad` for App Store 13" screenshots.
+IPAD ?= iPad Pro 13-inch (M5)
 
 .DEFAULT_GOAL := help
 
@@ -49,6 +51,14 @@ run: build ## Build, boot the simulator, then install & launch the app
 	open -a Simulator
 	xcrun simctl install booted "$(APP)"
 	xcrun simctl launch booted $(BUNDLE_ID)
+
+.PHONY: run-ipad
+run-ipad: build ## Build, boot the iPad simulator, then install & launch (App Store screenshots)
+	@# Target the iPad by name (not "booted") so it works while an iPhone sim is also booted.
+	@xcrun simctl boot "$(IPAD)" 2>/dev/null || true
+	open -a Simulator
+	xcrun simctl install "$(IPAD)" "$(APP)"
+	xcrun simctl launch "$(IPAD)" $(BUNDLE_ID)
 
 .PHONY: open
 open: project ## Open the project in Xcode

@@ -76,7 +76,7 @@ private struct ZoneRow: View {
             }
             Spacer()
             Circle()
-                .fill(zone.status == "active" ? Color.green : Color.orange)
+                .fill(zone.status == "active" ? Color.green : Color.gray)
                 .frame(width: 8, height: 8)
         }
     }

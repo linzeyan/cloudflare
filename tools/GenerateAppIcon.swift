@@ -1,7 +1,7 @@
 #!/usr/bin/env swift
-// Generates the 1024×1024 App Store icon: an orange gradient with a white cloud.
-// Pure CoreGraphics so it renders reliably headless. Run from the repo root:
-//   swift tools/GenerateAppIcon.swift
+// Generates the 1024×1024 App Store icon: a blue gradient with a white globe
+// (a circle plus equator and meridian). Pure CoreGraphics so it renders reliably
+// headless. Run from the repo root:  swift tools/GenerateAppIcon.swift
 import CoreGraphics
 import ImageIO
 import Foundation
@@ -17,31 +17,21 @@ guard let ctx = CGContext(
 
 let s = CGFloat(side)
 
-// Orange gradient background (origin is bottom-left; brighter at the top).
+// Blue gradient background (origin is bottom-left; brighter at the top).
 let colors = [
-    CGColor(srgbRed: 0.98, green: 0.62, blue: 0.18, alpha: 1),
-    CGColor(srgbRed: 0.93, green: 0.40, blue: 0.05, alpha: 1),
+    CGColor(srgbRed: 0.23, green: 0.51, blue: 0.96, alpha: 1),
+    CGColor(srgbRed: 0.10, green: 0.29, blue: 0.83, alpha: 1),
 ] as CFArray
 let gradient = CGGradient(colorsSpace: colorSpace, colors: colors, locations: [0, 1])!
 ctx.drawLinearGradient(gradient, start: CGPoint(x: 0, y: s), end: CGPoint(x: 0, y: 0), options: [])
 
-// White cloud: a rounded base bar plus three overlapping puffs.
-ctx.setFillColor(CGColor(srgbRed: 1, green: 1, blue: 1, alpha: 1))
-
-let base = CGRect(x: s * 0.27, y: s * 0.39, width: s * 0.46, height: s * 0.15)
-ctx.addPath(CGPath(roundedRect: base, cornerWidth: base.height / 2, cornerHeight: base.height / 2, transform: nil))
-ctx.fillPath()
-
-let puffs: [(x: CGFloat, y: CGFloat, r: CGFloat)] = [
-    (0.39, 0.52, 0.12),
-    (0.55, 0.56, 0.15),
-    (0.66, 0.52, 0.11),
-]
-for puff in puffs {
-    let r = puff.r * s
-    let rect = CGRect(x: puff.x * s - r, y: puff.y * s - r, width: r * 2, height: r * 2)
-    ctx.fillEllipse(in: rect)
-}
+// White globe: outer circle, a flattened equator and a narrow meridian.
+let cx = s * 0.5, cy = s * 0.5, r = s * 0.29
+ctx.setStrokeColor(CGColor(srgbRed: 1, green: 1, blue: 1, alpha: 1))
+ctx.setLineWidth(s * 0.020)
+ctx.strokeEllipse(in: CGRect(x: cx - r, y: cy - r, width: r * 2, height: r * 2))
+ctx.strokeEllipse(in: CGRect(x: cx - r, y: cy - r * 0.42, width: r * 2, height: r * 0.84))
+ctx.strokeEllipse(in: CGRect(x: cx - r * 0.45, y: cy - r, width: r * 0.90, height: r * 2))
 
 guard let image = ctx.makeImage() else { fatalError("Could not render image") }
 let url = URL(fileURLWithPath: output)

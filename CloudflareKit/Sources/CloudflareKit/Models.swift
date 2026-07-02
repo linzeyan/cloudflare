@@ -44,7 +44,7 @@ public enum DNSRecordType: String, CaseIterable, Sendable, Codable {
     case srv = "SRV"
     case caa = "CAA"
 
-    /// Only proxyable record types should show the orange-cloud toggle.
+    /// Only proxyable record types should show the proxied toggle.
     public var isProxyable: Bool {
         switch self {
         case .a, .aaaa, .cname: return true
