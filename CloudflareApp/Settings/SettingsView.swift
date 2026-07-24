@@ -42,7 +42,7 @@ struct SettingsView: View {
                     }
                     .tint(Color.accentColor)
                 } footer: {
-                    Text("Lock the app when it goes to the background.")
+                    Text("Lock the app when it goes to the background. Requires a passcode or Face ID on this device.")
                 }
 
                 Section("Token") {
@@ -58,7 +58,7 @@ struct SettingsView: View {
                         Label("Manage tokens on Cloudflare", systemImage: "arrow.up.right.square")
                     }
                 } footer: {
-                    Text("Simple CF · v1.0.0")
+                    Text(verbatim: "Simple CF · v\(Bundle.main.shortVersion)")
                 }
             }
             .navigationTitle("Settings")
@@ -71,5 +71,14 @@ struct SettingsView: View {
                 Button("Cancel", role: .cancel) {}
             }
         }
+    }
+}
+
+private extension Bundle {
+    /// Marketing version straight from Info.plist. Read at runtime rather than
+    /// hard-coded so a version bump needs no source edit — and so the version
+    /// never becomes a string-catalog key (it is not translatable).
+    var shortVersion: String {
+        object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "—"
     }
 }

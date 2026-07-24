@@ -4,7 +4,8 @@ import Security
 /// Thin wrapper over the Keychain for storing the Cloudflare API token.
 ///
 /// The token is the app's only secret and never leaves the device. It is stored
-/// as a generic password item, accessible only after first unlock on this device.
+/// as a generic password item readable only while the device is unlocked: the app
+/// does no background work, so it never needs the token while the device is locked.
 public struct KeychainStore: Sendable {
     public enum KeychainError: Error, LocalizedError, Sendable {
         case unexpectedStatus(OSStatus)
@@ -47,7 +48,7 @@ public struct KeychainStore: Sendable {
         // Try update first; fall back to add when the item does not yet exist.
         let attributes: [String: Any] = [
             kSecValueData as String: data,
-            kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly,
+            kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlockedThisDeviceOnly,
         ]
         let updateStatus = SecItemUpdate(baseQuery as CFDictionary, attributes as CFDictionary)
 
@@ -57,7 +58,7 @@ public struct KeychainStore: Sendable {
         case errSecItemNotFound:
             var addQuery = baseQuery
             addQuery[kSecValueData as String] = data
-            addQuery[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
+            addQuery[kSecAttrAccessible as String] = kSecAttrAccessibleWhenUnlockedThisDeviceOnly
             let addStatus = SecItemAdd(addQuery as CFDictionary, nil)
             guard addStatus == errSecSuccess else { throw KeychainError.unexpectedStatus(addStatus) }
         default:

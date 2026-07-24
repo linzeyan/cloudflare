@@ -404,12 +404,12 @@
         }
       }
     },
-    "Lock the app when it goes to the background." : {
+    "Lock the app when it goes to the background. Requires a passcode or Face ID on this device." : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "當 App 進入背景時鎖定。"
+            "value" : "當 App 進入背景時鎖定。需要此裝置已設定密碼或 Face ID。"
           }
         }
       }
@@ -918,9 +918,6 @@
           }
         }
       }
-    },
-    "Simple CF · v1.0.0" : {
-
     },
     "Site" : {
       "extractionState" : "stale",
