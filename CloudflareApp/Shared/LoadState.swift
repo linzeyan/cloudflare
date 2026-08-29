@@ -9,6 +9,10 @@ enum LoadState<Value> {
     case failed(LoadFailure)
 }
 
+/// Lets a state be handed back from a detached task — the Network screen resolves
+/// records concurrently and returns each result to the main actor.
+extension LoadState: Sendable where Value: Sendable {}
+
 /// A failed load: the user-facing message plus whether it was an authentication
 /// / permission error, so a view can annotate which token permission is missing.
 struct LoadFailure: Equatable, Sendable {

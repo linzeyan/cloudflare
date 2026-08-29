@@ -53,6 +53,17 @@
         }
       }
     },
+    "Add" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加入"
+          }
+        }
+      }
+    },
     "Add record" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -81,6 +92,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "分析"
+          }
+        }
+      }
+    },
+    "Answers come from the DNS this device actually uses — your VPN, Pi-hole, or whatever the network hands out. Proxied records answer with Cloudflare edge addresses, not your origin." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解析結果來自這台裝置實際使用的 DNS —— VPN、Pi-hole 或網路配發的解析器。已代理（橘雲）的記錄會回應 Cloudflare 邊緣位址，而非來源伺服器位址。"
+          }
+        }
+      }
+    },
+    "Any name" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "任意域名"
           }
         }
       }
@@ -138,6 +169,37 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "取消"
+          }
+        }
+      }
+    },
+    "Check a name that isn't in your Cloudflare account." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查詢不在你 Cloudflare 帳號內的域名。"
+          }
+        }
+      }
+    },
+    "Choose names" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇域名"
+          }
+        }
+      }
+    },
+    "Choose the names you want to check, then look them up." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇要檢查的域名，然後點查詢。"
           }
         }
       }
@@ -283,6 +345,17 @@
         }
       }
     },
+    "Differs" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不一致"
+          }
+        }
+      }
+    },
     "DNS · Edit" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -294,6 +367,16 @@
         }
       }
     },
+    "DNS lookup" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNS 即時查詢"
+          }
+        }
+      }
+    },
     "Domain" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -301,6 +384,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "網域"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完成"
           }
         }
       }
@@ -424,6 +518,17 @@
         }
       }
     },
+    "Look up" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查詢"
+          }
+        }
+      }
+    },
     "Mail server hostname" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -456,6 +561,17 @@
         }
       }
     },
+    "Match" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相符"
+          }
+        }
+      }
+    },
     "Mode" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -478,12 +594,33 @@
         }
       }
     },
+    "Names" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "域名"
+          }
+        }
+      }
+    },
     "Needs the %@ permission on your token." : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "需要你的 token 具備 %@ 權限。"
+          }
+        }
+      }
+    },
+    "Network" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "網路"
           }
         }
       }
@@ -495,6 +632,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "沒有帳戶"
+          }
+        }
+      }
+    },
+    "No answer from this device's resolver." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這台裝置的解析器沒有回應任何記錄。"
           }
         }
       }
@@ -527,6 +674,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "沒有網域"
+          }
+        }
+      }
+    },
+    "No matching names" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "沒有符合的域名"
           }
         }
       }
@@ -609,6 +766,37 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "沒有符合搜尋的網域。"
+          }
+        }
+      }
+    },
+    "None" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未選擇"
+          }
+        }
+      }
+    },
+    "Not found" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查無記錄"
+          }
+        }
+      }
+    },
+    "Not in your account" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不在你的帳號內"
           }
         }
       }
@@ -755,6 +943,16 @@
         }
       }
     },
+    "Public IP" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "對外 IP"
+          }
+        }
+      }
+    },
     "Range" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -773,6 +971,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "記錄"
+          }
+        }
+      }
+    },
+    "Refresh public IP" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新取得對外 IP"
           }
         }
       }
@@ -832,6 +1041,17 @@
         }
       }
     },
+    "Retry" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重試"
+          }
+        }
+      }
+    },
     "Save" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -860,6 +1080,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "搜尋網域"
+          }
+        }
+      }
+    },
+    "Search names" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜尋域名"
           }
         }
       }
@@ -1176,6 +1407,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你的 API token 安全地儲存在裝置的 Keychain 中，且僅傳送給 Cloudflare。"
+          }
+        }
+      }
+    },
+    "Your device's egress address, as Cloudflare's edge sees it." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的裝置對外連線位址，由 Cloudflare 邊緣節點回報。"
+          }
+        }
+      }
+    },
+    "Your records" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的記錄"
           }
         }
       }

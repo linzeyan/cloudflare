@@ -1,6 +1,6 @@
 # Simple CF — Privacy Policy
 
-_Last updated: 29 June 2026_
+_Last updated: 30 August 2026_
 
 Simple CF ("the app") is an unofficial, third‑party client for managing your
 Cloudflare account from iPhone and iPad. It is **not affiliated with or endorsed by
@@ -21,6 +21,17 @@ analytics or tracking** of any kind.
 - The token is **never** sent to the developer or to any third party.
 - You can remove the token at any time from **Settings → Remove token / Sign out**,
   which deletes it from the Keychain.
+
+## Network diagnostics
+
+The **Network** screen makes one additional request, which does not carry your API
+token: `www.cloudflare.com/cdn-cgi/trace`, over HTTPS, which reports the public IP
+address your device is connecting from — the value the screen displays.
+
+Its DNS look-up, which you start yourself with the **Look up** button, uses your
+device's own DNS resolver: whichever server your network, VPN, or DNS profile
+provides. Those queries go where your device already sends every other DNS query;
+the app introduces no resolver of its own and stores no result.
 
 ## Data we collect
 

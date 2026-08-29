@@ -10,6 +10,14 @@ directly to the Cloudflare API. Not affiliated with or endorsed by Cloudflare, I
 - **DNS management** — browse your zones, then view, search, add, edit, and
   delete DNS records (A, AAAA, CNAME, TXT, MX) with the proxied (orange-cloud)
   toggle, TTL control, and MX priority. Destructive actions are confirmed.
+- **Network** — the public IP address your device currently connects from (with
+  a refresh button), plus an on-demand DNS look-up. Pick the names to check from
+  a searchable, multi-select list of everything configured across your zones —
+  or type any hostname, including ones Cloudflare doesn't host — and see whether
+  an edit has reached the resolver *this device* actually uses: a VPN's DNS, a
+  Pi-hole, the ISP's servers. Answers show the CNAME chain and the cached TTL,
+  and proxied records are flagged rather than compared against the origin they
+  hide.
 - **Workers & Pages** — read-only list of Workers scripts and Pages projects
   for the selected account.
 - **Analytics** — per-zone traffic overview with key-metric cards (requests,

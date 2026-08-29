@@ -2,13 +2,14 @@ import SwiftUI
 
 /// The app's top-level sections. Shared by the iPhone tab bar and the iPad sidebar.
 private enum AppSection: String, CaseIterable, Identifiable {
-    case dns, compute, analytics, settings
+    case dns, network, compute, analytics, settings
 
     var id: String { rawValue }
 
     var title: LocalizedStringKey {
         switch self {
         case .dns: "DNS"
+        case .network: "Network"
         case .compute: "Compute"
         case .analytics: "Analytics"
         case .settings: "Settings"
@@ -18,6 +19,7 @@ private enum AppSection: String, CaseIterable, Identifiable {
     var symbol: String {
         switch self {
         case .dns: "square.stack.3d.up"
+        case .network: "network"
         case .compute: "bolt"
         case .analytics: "chart.bar"
         case .settings: "gearshape"
@@ -28,6 +30,7 @@ private enum AppSection: String, CaseIterable, Identifiable {
     var destination: some View {
         switch self {
         case .dns: ZonesView()
+        case .network: NetworkView()
         case .compute: ComputeView()
         case .analytics: AnalyticsView()
         case .settings: SettingsView()
