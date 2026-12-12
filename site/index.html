@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple CF｜在 iPhone 與 iPad 上管理 Cloudflare DNS</title>
+<meta name="description" content="非官方的 Cloudflare iOS／iPadOS 用戶端：完整的 DNS 記錄管理、Workers 與 Pages 列表、流量分析。用你自己的 API token，沒有後端、沒有追蹤。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Simple CF｜在 iPhone 與 iPad 上管理 Cloudflare DNS">
+<meta property="og:description" content="DNS 記錄新增、編輯、刪除，加上 Workers、Pages 與流量分析。token 只存在你的 Keychain。">
+<meta property="og:url" content="https://linzeyan.github.io/cloudflare/">
+<meta property="og:image" content="https://linzeyan.github.io/cloudflare/img/icon.png">
+<meta name="theme-color" content="#f6821f">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="brand"><img src="img/icon.png" width="56" height="56" alt=""><span>Simple CF</span></div>
+      <h1>手機上改 DNS，不用再開電腦。</h1>
+      <p class="lead">非官方的 Cloudflare 用戶端。新增、編輯、刪除 DNS 記錄，也能看 Workers、Pages 和流量分析。</p>
+      <div class="cta">
+        <a class="btn" href="https://apps.apple.com/tw/app/simple-cf/id6785373007">在 App Store 下載</a>
+        <span class="meta">iPhone · iPad · iOS 17 以上 · v1.1.0</span>
+      </div>
+    </div>
+    <div class="zone" role="img" aria-label="DNS 記錄列表示意：A、AAAA、CNAME、MX、TXT 記錄與 Proxied 狀態">
+      <div class="zone-head"><b>example.com</b><span>DNS</span></div>
+      <div class="rec"><span class="t">A</span><span class="vals"><span class="n">@</span><span class="v">203.0.113.10</span></span><span class="px on"><i></i>Proxied</span></div>
+      <div class="rec"><span class="t">AAAA</span><span class="vals"><span class="n">@</span><span class="v">2001:db8::10</span></span><span class="px on"><i></i>Proxied</span></div>
+      <div class="rec"><span class="t">CNAME</span><span class="vals"><span class="n">www</span><span class="v">example.com</span></span><span class="px on"><i></i>Proxied</span></div>
+      <div class="rec"><span class="t">MX</span><span class="vals"><span class="n">@</span><span class="v">10 mail.example.com</span></span><span class="px"><i></i>DNS only</span></div>
+      <div class="rec"><span class="t">TXT</span><span class="vals"><span class="n">@</span><span class="v">v=spf1 -all</span></span><span class="px"><i></i>DNS only</span></div>
+    </div>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="wrap">
+      <h2>功能</h2>
+      <div class="grid">
+        <div class="card wide"><h3>DNS 記錄管理</h3><p>列出你的網域，搜尋、新增、編輯、刪除 A、AAAA、CNAME、TXT、MX 記錄。可切換 Proxied（橘雲）、調整 TTL、設定 MX 優先順序。刪除前會再確認一次。</p></div>
+        <div class="card"><h3>Workers 與 Pages</h3><p>唯讀列出所選帳號的 Workers 腳本與 Pages 專案。</p></div>
+        <div class="card wide"><h3>網路</h3><p>顯示這台裝置目前對外的公開 IP，可手動重新整理。也能做 DNS 查詢：從所有網域的記錄中多選，或直接輸入任何主機名稱，確認改動是否已經傳到這台裝置實際使用的解析器，不論是 VPN 的 DNS、Pi-hole 還是電信業者的伺服器。結果會列出 CNAME 鏈與快取 TTL；Proxied 的記錄只標示，不拿來和被隱藏的來源比對。</p></div>
+        <div class="card"><h3>流量分析</h3><p>每個網域的請求數、傳輸量、快取比例、威脅數，加上每日請求圖表；也有帳號層級的 Web Analytics 瀏覽量與造訪數。可看 7 天或 30 天。</p></div>
+        <div class="card"><h3>只用你的 token</h3><p>唯一的憑證是你自己建立的 API token，存在裝置的 Keychain，直接送給 Cloudflare。沒有後端、不用註冊、沒有第三方追蹤。</p></div>
+        <div class="card"><h3>Face ID 鎖</h3><p>可選用 Face ID 或裝置密碼鎖住 App。</p></div>
+        <div class="card"><h3>iPhone 與 iPad</h3><p>iPhone 用分頁列，iPad 用側邊欄分割檢視；支援淺色與深色模式。</p></div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <h2>建立 API token</h2>
+      <p class="note" style="margin:-12px 0 20px;font-size:1rem">App 使用範圍受限的 API token，不是 Global API Key。建一次，貼進 App 的連線畫面即可。</p>
+      <ol class="steps">
+        <li>開啟 <a href="https://dash.cloudflare.com/profile/api-tokens">dash.cloudflare.com/profile/api-tokens</a>。</li>
+        <li>點 <strong>Create Token → Create Custom Token</strong>。</li>
+        <li>在 <strong>Permissions</strong> 加入下表的項目。</li>
+        <li><strong>Zone Resources</strong> 選 Include → All zones（或指定網域）；<strong>Account Resources</strong> 選 Include → 你的帳號。</li>
+        <li>（選填）設定 TTL 或限制 IP，然後 <strong>Continue to summary → Create Token</strong>。</li>
+        <li>複製 token（只會顯示一次），貼進 App。</li>
+      </ol>
+      <table class="tok">
+        <thead><tr><th>Group</th><th>Permission</th><th>Access</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td>Zone</td><td>DNS</td><td>Edit</td><td>DNS 記錄管理</td></tr>
+          <tr><td>Zone</td><td>Zone</td><td>Read</td><td>列出網域</td></tr>
+          <tr><td>Zone</td><td>Analytics</td><td>Read</td><td>流量分析</td></tr>
+          <tr><td>Account</td><td>Account Analytics</td><td>Read</td><td>Web Analytics</td></tr>
+          <tr><td>Account</td><td>Workers Scripts</td><td>Read</td><td>Workers 列表</td></tr>
+          <tr><td>Account</td><td>Cloudflare Pages</td><td>Read</td><td>Pages 列表</td></tr>
+        </tbody>
+      </table>
+      <p class="note">token 隨時可以在同一頁撤銷或更換。App 只把它存在裝置的 Keychain。</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Simple CF 為非官方應用程式，與 Cloudflare, Inc. 無關，也未獲其背書。</span>
+    <span><a href="privacy.html">隱私權政策 · Privacy Policy</a> · <a href="https://github.com/linzeyan/cloudflare">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>
