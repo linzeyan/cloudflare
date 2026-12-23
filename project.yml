@@ -51,3 +51,28 @@ targets:
         CODE_SIGN_IDENTITY[sdk=iphoneos*]: Apple Development
         DEVELOPMENT_TEAM[sdk=iphoneos*]: NKJSLB6HBR
         SUPPORTS_MACCATALYST: NO
+  # Stress run only (docs/scripts/stress-ui.sh).
+  CloudflareUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - CloudflareUITests
+    dependencies:
+      - target: CloudflareMobile
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  CloudflareMobile:
+    build:
+      targets:
+        CloudflareMobile: all
+  CloudflareStress:
+    build:
+      targets:
+        CloudflareMobile: all
+        CloudflareUITests: [test]
+    test:
+      targets:
+        - CloudflareUITests

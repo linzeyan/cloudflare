@@ -87,12 +87,16 @@ final class AnalyticsViewModel {
         guard let zoneID = selectedZoneID else { return }
         data = .loading
         let range = dateRange
+        let days = rangeDays
+        let result: LoadState<[Analytics.DailyGroup]>
         do {
-            data = .loaded(try await client.fetchDailyAnalytics(
-                zoneTag: zoneID, since: range.since, until: range.until, limit: rangeDays))
+            result = .loaded(try await client.fetchDailyAnalytics(
+                zoneTag: zoneID, since: range.since, until: range.until, limit: days))
         } catch {
-            data = .failed(LoadFailure(error))
+            result = .failed(LoadFailure(error))
         }
+        guard zoneID == selectedZoneID, days == rangeDays else { return }
+        data = result
     }
 
     // MARK: Web Analytics
@@ -106,17 +110,21 @@ final class AnalyticsViewModel {
         }
         if case .loaded = webRows {} else { webRows = .loading }
         let range = dateRange
+        let days = rangeDays
         // Pages list doesn't depend on the date range, so fetch it just once.
         if !pagesFetched {
             pagesHosts = await loadPagesHosts(accountID: accountID)
             pagesFetched = true
         }
+        let result: LoadState<[Analytics.RUMHostDay]>
         do {
-            webRows = .loaded(try await client.fetchWebAnalyticsByHost(
+            result = .loaded(try await client.fetchWebAnalyticsByHost(
                 accountTag: accountID, since: range.since, until: range.until))
         } catch {
-            webRows = .failed(LoadFailure(error))
+            result = .failed(LoadFailure(error))
         }
+        guard days == rangeDays else { return }
+        webRows = result
     }
 
     /// Best-effort: the account's Pages subdomains. Returns [] if Pages isn't
