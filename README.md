@@ -98,3 +98,9 @@ or run `make runtime` in a real terminal. Override the device with
 > **Signing:** the bundle id is `com.zeyanlin.simplecf` and device/App Store
 > builds use automatic signing with the `DEVELOPMENT_TEAM` set in `project.yml`.
 > Simulator builds are ad-hoc signed and need no Apple account.
+
+## Sponsor
+
+Donations are voluntary and don't unlock anything. Besides Ko-fi, you can send [USDT or BTC](https://linzeyan.github.io/support/).
+
+<a href="https://ko-fi.com/C7A32D2NFU"><img height="36" src="https://storage.ko-fi.com/cdn/kofi6.png?v=6" alt="Buy Me a Coffee at ko-fi.com"></a>
