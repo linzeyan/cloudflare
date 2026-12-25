@@ -47,6 +47,7 @@ final class NetworkViewModel {
     /// Enough parallelism to keep a handful of names quick without dumping a
     /// burst of queries on a Pi-hole or a VPN link.
     private static let maxConcurrentLookups = 6
+    nonisolated private static let maxConcurrentZones = 10
 
     private let client: CloudflareClient
     private let publicIPClient = PublicIPClient()
@@ -73,7 +74,7 @@ final class NetworkViewModel {
     func loadNames() async {
         if case .loaded = names {} else { names = .loading }
         do {
-            let zones = try await client.send(CFAPI.zones(perPage: 50))
+            let zones = try await client.sendAll(CFAPI.zones())
             names = .loaded(try await Self.collectNames(in: zones, using: client))
         } catch {
             names = .failed(LoadFailure(error))
@@ -144,7 +145,7 @@ final class NetworkViewModel {
         }
     }
 
-    /// Fetches every zone's records in parallel and groups them by name. A zone
+    /// Fetches the zones' records a few zones at a time and groups them by name. A zone
     /// the token cannot read is skipped, but *every* zone failing is a token
     /// problem rather than an empty account, so that error is rethrown.
     nonisolated private static func collectNames(
@@ -156,17 +157,20 @@ final class NetworkViewModel {
         var succeeded = 0
 
         await withTaskGroup(of: (Zone, Result<[DNSRecord], Error>).self) { group in
-            for zone in zones {
+            var pending = zones.makeIterator()
+            func addNext() {
+                guard let zone = pending.next() else { return }
                 group.addTask {
                     do {
-                        return (zone, .success(try await client.send(
-                            CFAPI.dnsRecords(zoneID: zone.id, perPage: 100))))
+                        return (zone, .success(try await client.sendAll(CFAPI.dnsRecords(zoneID: zone.id))))
                     } catch {
                         return (zone, .failure(error))
                     }
                 }
             }
-            for await (zone, result) in group {
+            for _ in 0..<maxConcurrentZones { addNext() }
+            while let (zone, result) = await group.next() {
+                addNext()
                 switch result {
                 case .success(let records):
                     succeeded += 1

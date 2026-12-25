@@ -74,7 +74,7 @@ final class AnalyticsViewModel {
     func loadZones() async {
         if case .loaded = zones {} else { zones = .loading }
         do {
-            let list = try await client.send(CFAPI.zones(perPage: 50))
+            let list = try await client.sendAll(CFAPI.zones())
             zones = .loaded(list)
             if selectedZoneID == nil { selectedZoneID = list.first?.id }
             await loadAnalytics()

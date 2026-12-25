@@ -26,8 +26,34 @@ public struct CloudflareClient: Sendable {
 
     /// Sends a typed request and returns the unwrapped `result` payload.
     public func send<Response>(_ request: CFRequest<Response>) async throws -> Response {
-        let urlRequest = try makeURLRequest(request)
-        let (data, http) = try await perform(urlRequest)
+        try await sendForPage(request).result
+    }
+
+    /// Sends a request for a paged list and returns every page, in order.
+    public func sendAll<Element>(_ request: CFRequest<[Element]>) async throws -> [Element]
+    where Element: Identifiable, Element.ID: Sendable {
+        let (first, info) = try await sendForPage(request)
+        let pageCount = info?.pageCount ?? 1
+        guard pageCount > 1 else { return first }
+
+        var pages = [1: first]
+        try await withThrowingTaskGroup(of: (Int, [Element]).self) { group in
+            for page in 2...pageCount {
+                var next = request
+                next.query.removeAll { $0.name == "page" }
+                next.query.insert(URLQueryItem(name: "page", value: String(page)), at: 0)
+                group.addTask { [next] in (page, try await send(next)) }
+            }
+            for try await (page, elements) in group { pages[page] = elements }
+        }
+        var seen = Set<Element.ID>()
+        return (1...pageCount).flatMap { pages[$0] ?? [] }.filter { seen.insert($0.id).inserted }
+    }
+
+    private func sendForPage<Response>(
+        _ request: CFRequest<Response>
+    ) async throws -> (result: Response, info: CFResultInfo?) {
+        let (data, http) = try await perform(try makeURLRequest(request))
         return try decode(Response.self, data: data, status: http.statusCode)
     }
 
@@ -118,7 +144,9 @@ public struct CloudflareClient: Sendable {
 
     // MARK: - Decoding
 
-    private func decode<Response: Decodable & Sendable>(_ type: Response.Type, data: Data, status: Int) throws -> Response {
+    private func decode<Response: Decodable & Sendable>(
+        _ type: Response.Type, data: Data, status: Int
+    ) throws -> (result: Response, info: CFResultInfo?) {
         let envelope: CFResponse<Response>
         do {
             envelope = try CloudflareClient.makeDecoder().decode(CFResponse<Response>.self, from: data)
@@ -137,7 +165,7 @@ public struct CloudflareClient: Sendable {
         guard let result = envelope.result else {
             throw CFError.missingResult
         }
-        return result
+        return (result, envelope.resultInfo)
     }
 
     // JSONEncoder/JSONDecoder are reference types and not `Sendable`, so they are

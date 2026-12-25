@@ -18,7 +18,7 @@ final class DNSRecordsViewModel {
     func load() async {
         if case .loaded = state {} else { state = .loading }
         do {
-            state = .loaded(try await client.send(CFAPI.dnsRecords(zoneID: zone.id, perPage: 100)))
+            state = .loaded(try await client.sendAll(CFAPI.dnsRecords(zoneID: zone.id)))
         } catch {
             state = .failed(LoadFailure(error))
         }

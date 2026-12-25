@@ -134,6 +134,24 @@ final class StressUITests: XCTestCase {
         XCTAssertNotEqual(metric(), week, "the 30-day answer never arrived, so this proves nothing")
     }
 
+    /// Past the first page of each list: the 51st domain and the 101st record used to be
+    /// missing, from search too.
+    func test5PastTheFirstPage() {
+        search("zone-129")
+        app.staticTexts["zone-129.localhost"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["host-001.zone-129.localhost"].firstMatch.waitForExistence(timeout: 20))
+        search("host-249")
+        XCTAssertTrue(app.staticTexts["host-249.zone-129.localhost"].firstMatch.waitForExistence(timeout: 20))
+        endSearch()
+        tab("Network")
+        let names = app.staticTexts["Names"].firstMatch
+        XCTAssertTrue(names.waitForExistence(timeout: 30))
+        names.tap()
+        XCTAssertTrue(app.navigationBars["Choose names"].waitForExistence(timeout: 20))
+        search("host-249")
+        XCTAssertTrue(app.staticTexts["host-249.zone-129.localhost"].firstMatch.waitForExistence(timeout: 20))
+    }
+
     // MARK: - Driving
 
     /// The "Data served" card's value.

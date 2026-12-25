@@ -36,6 +36,68 @@ final class CloudflareClientTests: XCTestCase {
         XCTAssertEqual(zones.first?.account?.name, "Acme")
     }
 
+    // MARK: - Lists longer than a page
+
+    /// Answers `/zones` like the API: `total` zones, `per_page` at a time.
+    private func serveZones(total: Int, info: @escaping @Sendable (_ page: Int, _ pages: Int) -> String) {
+        MockURLProtocol.requestHandler = { request in
+            let query = URLComponents(url: request.url!, resolvingAgainstBaseURL: false)!.queryItems!
+            let page = Int(query.first { $0.name == "page" }!.value!)!
+            let perPage = Int(query.first { $0.name == "per_page" }!.value!)!
+            let ids = Array((0..<total).dropFirst((page - 1) * perPage).prefix(perPage))
+            let zones = ids.map { #"{"id":"z\#($0)","name":"\#($0).com","status":"active"}"# }.joined(separator: ",")
+            let info = info(page, (total + perPage - 1) / perPage)
+            let json = #"{"success":true,"errors":[],"messages":[],"result":[\#(zones)],"result_info":\#(info)}"#
+            return (.make(url: request.url!, status: 200), Data(json.utf8))
+        }
+    }
+
+    /// "超過 50 個網域，或單一網域超過 100 筆紀錄時，後面的不會顯示": the 51st domain was
+    /// missing from every list and from search, with nothing on screen to say so.
+    func testRegression_fb20261225a_everyPageOfAListIsFetched() async throws {
+        for total in [0, 1, 50, 51, 130] {
+            serveZones(total: total) { #"{"page":\#($0),"per_page":50,"total_count":\#(total),"total_pages":\#($1)}"# }
+            let zones = try await makeClient().sendAll(CFAPI.zones())
+            XCTAssertEqual(zones.map(\.id), (0..<total).map { "z\($0)" }, "\(total) zones, in the API's order")
+        }
+    }
+
+    /// `total_pages` is optional in the API reference.
+    func testPageCountFallsBackToTheTotalCount() async throws {
+        serveZones(total: 130) { page, _ in #"{"page":\#(page),"per_page":50,"total_count":130}"# }
+        let zones = try await makeClient().sendAll(CFAPI.zones())
+        XCTAssertEqual(zones.count, 130)
+    }
+
+    /// A record added while the pages load moves the last row of one page to the
+    /// top of the next; a list with the same id twice breaks the views.
+    func testARowOnTwoPagesIsKeptOnce() async throws {
+        MockURLProtocol.requestHandler = { request in
+            let ids = request.url!.query!.contains("page=1&") ? ["a", "b"] : ["b", "c"]
+            let zones = ids.map { #"{"id":"\#($0)","name":"\#($0)","status":"active"}"# }.joined(separator: ",")
+            let json = #"{"success":true,"result":[\#(zones)],"result_info":{"page":1,"total_pages":2}}"#
+            return (.make(url: request.url!, status: 200), Data(json.utf8))
+        }
+        let zones = try await makeClient().sendAll(CFAPI.zones(perPage: 2))
+        XCTAssertEqual(zones.map(\.id), ["a", "b", "c"])
+    }
+
+    /// Half a list looks like a whole one, so a page that fails fails the load.
+    func testAFailedPageFailsTheList() async throws {
+        MockURLProtocol.requestHandler = { request in
+            if request.url!.query!.contains("page=2&") { return (.make(url: request.url!, status: 502), Data()) }
+            let json = #"{"success":true,"result":[{"id":"a","name":"a","status":"active"}],"result_info":{"page":1,"total_pages":3}}"#
+            return (.make(url: request.url!, status: 200), Data(json.utf8))
+        }
+        do {
+            _ = try await makeClient().sendAll(CFAPI.zones())
+            XCTFail("Expected failure")
+        } catch let error as CloudflareKit.CFError {
+            guard case .http(let status) = error else { return XCTFail("Expected .http, got \(error)") }
+            XCTAssertEqual(status, 502)
+        }
+    }
+
     func testVerifyTokenActiveReturnsTrue() async throws {
         let json = """
         { "success": true, "errors": [], "messages": [],

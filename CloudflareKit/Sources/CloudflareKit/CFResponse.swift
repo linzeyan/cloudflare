@@ -53,6 +53,13 @@ public struct CFResultInfo: Decodable, Sendable {
         case totalPages = "total_pages"
     }
 
+    /// How many pages the list has; `total_pages` is optional in the API.
+    public var pageCount: Int? {
+        if let totalPages { return totalPages }
+        guard let totalCount, let perPage, perPage > 0 else { return nil }
+        return (totalCount + perPage - 1) / perPage
+    }
+
     /// Whether more pages exist after the current one.
     public var hasNextPage: Bool {
         guard let page, let totalPages else { return false }

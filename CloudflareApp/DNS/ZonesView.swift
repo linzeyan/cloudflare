@@ -12,7 +12,7 @@ final class ZonesViewModel {
     func load() async {
         if case .loaded = state {} else { state = .loading }
         do {
-            state = .loaded(try await client.send(CFAPI.zones(perPage: 50)))
+            state = .loaded(try await client.sendAll(CFAPI.zones()))
         } catch {
             state = .failed(LoadFailure(error))
         }
