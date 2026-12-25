@@ -131,7 +131,7 @@ final class AnalyticsViewModel {
     /// readable — the site list then just falls back to hosts with traffic.
     private func loadPagesHosts(accountID: String) async -> [String] {
         do {
-            return try await client.send(CFAPI.pagesProjects(accountID: accountID))
+            return try await client.sendAll(CFAPI.pagesProjects(accountID: accountID))
                 .compactMap(\.subdomain)
         } catch {
             return []

@@ -62,6 +62,24 @@ final class CloudflareClientTests: XCTestCase {
         }
     }
 
+    /// Pages gives ten projects at a time and refuses to be asked for more, so its request
+    /// carries no `per_page`; the eleventh project was missing from Compute and Web Analytics.
+    func testRegression_fb20261225b_everyPagesProjectIsFetched() async throws {
+        MockURLProtocol.requestHandler = { request in
+            let query = URLComponents(url: request.url!, resolvingAgainstBaseURL: false)!.queryItems ?? []
+            guard !query.contains(where: { $0.name == "per_page" }) else {
+                return (.make(url: request.url!, status: 400), Data(#"{"success":false,"errors":[{"code":8000024,"message":"Invalid list options provided."}],"messages":[],"result":null}"#.utf8))
+            }
+            let page = Int(query.first { $0.name == "page" }?.value ?? "1")!
+            let projects = (0..<23).dropFirst((page - 1) * 10).prefix(10)
+                .map { #"{"id":"p\#($0)","name":"project-\#($0)"}"# }.joined(separator: ",")
+            let json = #"{"success":true,"errors":[],"messages":[],"result":[\#(projects)],"result_info":{"page":\#(page),"per_page":10,"total_count":23,"total_pages":3}}"#
+            return (.make(url: request.url!, status: 200), Data(json.utf8))
+        }
+        let projects = try await makeClient().sendAll(CFAPI.pagesProjects(accountID: "a"))
+        XCTAssertEqual(projects.map(\.id), (0..<23).map { "p\($0)" })
+    }
+
     /// `total_pages` is optional in the API reference.
     func testPageCountFallsBackToTheTotalCount() async throws {
         serveZones(total: 130) { page, _ in #"{"page":\#(page),"per_page":50,"total_count":130}"# }

@@ -76,7 +76,7 @@ final class AppState {
     func loadAccountsIfNeeded() async {
         guard accounts.isEmpty, let client else { return }
         do {
-            let list = try await client.send(CFAPI.accounts())
+            let list = try await client.sendAll(CFAPI.accounts())
             accounts = list
             if selectedAccountID == nil { selectedAccountID = list.first?.id }
         } catch {

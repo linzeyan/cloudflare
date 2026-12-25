@@ -150,6 +150,13 @@ final class StressUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Choose names"].waitForExistence(timeout: 20))
         search("host-249")
         XCTAssertTrue(app.staticTexts["host-249.zone-129.localhost"].firstMatch.waitForExistence(timeout: 20))
+        endSearch()
+        app.buttons["Done"].firstMatch.tap()
+        tab("Compute")
+        XCTAssertTrue(app.staticTexts["worker-000"].firstMatch.waitForExistence(timeout: 20))
+        let lastProject = app.staticTexts["project-099"].firstMatch
+        for _ in 0..<80 where !lastProject.exists { app.swipeUp(velocity: .fast) }
+        XCTAssertTrue(lastProject.exists)
     }
 
     // MARK: - Driving

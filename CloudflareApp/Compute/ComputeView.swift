@@ -34,7 +34,7 @@ final class ComputeViewModel {
     private func loadPages() async {
         if case .loaded = pages {} else { pages = .loading }
         do {
-            pages = .loaded(try await client.send(CFAPI.pagesProjects(accountID: accountID)))
+            pages = .loaded(try await client.sendAll(CFAPI.pagesProjects(accountID: accountID)))
         } catch {
             pages = .failed(LoadFailure(error))
         }
